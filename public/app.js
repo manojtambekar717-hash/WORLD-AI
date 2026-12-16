@@ -172,18 +172,34 @@
           body: JSON.stringify({ message, history, useSearch: false })
         });
       }
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Request failed.");
-      chat.messages.push({ role: "assistant", content: data.answer, sources: data.sources || [] });
-      save();
-      renderChat();
-    } catch (error) {
-      typingRow.remove();
-      addMessageElement("assistant", `I couldn't complete that request. ${error.message}\n\nCheck that the server is running and your AI API key is configured.`);
-    } finally {
-      sendBtn.disabled = !input.value.trim();
-    }
-  }
+      
+const data = await response.json();
+
+if (!response.ok) {
+  throw new Error(data.error || "Request failed.");
+}
+
+typingRow.remove();
+
+chat.messages.push({
+  role: "assistant",
+  content: data.answer,
+  sources: data.sources || []
+});
+
+save();
+renderChat();
+
+} catch (error) {
+  typingRow.remove();
+  addMessageElement(
+    "assistant",
+    `I couldn't complete that request. ${error.message}\n\nCheck that the server is running and your AI API key is configured.`
+  );
+} finally {
+  sendBtn.disabled = !input.value.trim();
+}
+
 
   input.addEventListener("input", () => {
     sendBtn.disabled = !input.value.trim();
