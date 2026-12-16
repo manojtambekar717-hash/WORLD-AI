@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>WORLD AI — Ask Anything. Discover Everything.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar / Mobile Navigation Drawer -->
+    <aside id="sidebar" class="sidebar" aria-label="Conversation History and Navigation">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <div class="globe-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="globeGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38BDF8" />
+                  <stop offset="0.5" stop-color="#3B82F6" />
+                  <stop offset="1" stop-color="#A855F7" />
+                </linearGradient>
+              </defs>
+              <circle cx="18" cy="18" r="14" stroke="url(#globeGrad)" stroke-width="2.2" />
+              <ellipse cx="18" cy="18" rx="6.5" ry="14" stroke="url(#globeGrad)" stroke-width="1.8" />
+              <path d="M5 14H31M5 22H31" stroke="url(#globeGrad)" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="28" cy="9" r="2.5" fill="#A855F7" />
+            </svg>
+          </div>
+          <span class="brand-name">WORLD AI</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <button id="newChatBtn" class="new-chat-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+        </svg>
+        <span>New Chat</span>
+      </button>
+
+      <div class="history-section">
+        <p class="history-label">Recent Conversations</p>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="statusBadge" class="status-badge">
+          <span class="status-dot"></span>
+          <span id="statusText">Checking backend...</span>
+        </div>
+        <button id="openSettingsBtn" class="settings-nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Mobile-Friendly Navigation Header -->
+      <header class="top-bar">
+        <button id="menuBtn" class="icon-btn" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="top-brand">
+          <span class="top-brand-dot"></span>
+          <span>WORLD AI</span>
+        </div>
+
+        <button id="mobileNewChatBtn" class="icon-btn" aria-label="Start new chat" title="New Chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Scrollable Chat / Home Container -->
+      <section id="chatContainer" class="chat-container">
+        <!-- Home Screen Hero (Shown when chat is empty) -->
+        <div id="homeHero" class="home-hero">
+          <div class="hero-globe-wrap">
+            <div class="hero-glow"></div>
+            <svg class="hero-globe" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="heroGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38BDF8" />
+                  <stop offset="0.45" stop-color="#3B82F6" />
+                  <stop offset="1" stop-color="#A855F7" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="24" stroke="url(#heroGrad)" stroke-width="2.6" />
+              <ellipse cx="32" cy="32" rx="11" ry="24" stroke="url(#heroGrad)" stroke-width="2" />
+              <path d="M10 24H54M10 40H54" stroke="url(#heroGrad)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="50" cy="15" r="4" fill="#A855F7" />
+            </svg>
+          </div>
+          <div class="hero-pill">AI Chat + Live Web Discovery</div>
+          <h1 class="hero-title">Ask Anything. Discover Everything.</h1>
+          <p class="hero-subtitle">
+            Seamless conversations powered by AI, combined with real-time web search and clickable sources.
+          </p>
+
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="What are the biggest breakthroughs in AI in 2026?" data-search="true">
+              <span class="suggestion-tag">Web Search</span>
+              <span>Biggest AI breakthroughs in 2026</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Explain quantum computing in simple terms." data-search="false">
+              <span class="suggestion-tag">AI Chat</span>
+              <span>Explain quantum computing simply</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Top hidden travel destinations to visit this year" data-search="true">
+              <span class="suggestion-tag">Web Search</span>
+              <span>Top travel destinations this year</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Write a clean JavaScript function to debounce search input." data-search="false">
+              <span class="suggestion-tag">Coding</span>
+              <span>Write a JS debounce helper</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages List -->
+        <div id="messagesList" class="messages-list hidden"></div>
+      </section>
+
+      <!-- Bottom Input Composer -->
+      <footer class="composer-wrapper">
+        <div class="composer-box">
+          <!-- Attached Image Preview -->
+          <div id="imagePreviewBar" class="image-preview-bar hidden">
+            <div class="preview-chip">
+              <img id="imagePreviewThumb" src="" alt="Upload preview" />
+              <span id="imagePreviewName" class="preview-name"></span>
+              <button id="removeImageBtn" class="remove-img-btn" aria-label="Remove image">&times;</button>
+            </div>
+          </div>
+
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="Ask WORLD AI anything..."
+            aria-label="Message WORLD AI"
+          ></textarea>
+
+          <div class="composer-toolbar">
+            <div class="toolbar-left">
+              <!-- Search Mode Toggle -->
+              <button id="searchToggleBtn" class="search-toggle-btn" type="button" aria-pressed="false" title="Toggle Web Search Mode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>
+                </svg>
+                <span>Web Search</span>
+              </button>
+
+              <!-- Image Upload Button -->
+              <label for="imageUploadInput" class="tool-icon-btn" title="Upload image" aria-label="Upload image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <path d="M21 15l-5-5L5 21"/>
+                </svg>
+              </label>
+              <input id="imageUploadInput" type="file" accept="image/*" class="sr-only" />
+
+              <!-- Voice Input Button -->
+              <button id="voiceBtn" class="tool-icon-btn" type="button" title="Voice input" aria-label="Voice input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="2" width="6" height="11" rx="3"/>
+                  <path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Send Button -->
+            <button id="sendBtn" class="send-btn" type="button" aria-label="Send message" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="disclaimer">WORLD AI can make mistakes. Verify important facts via Web Search sources.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings Modal Page -->
+  <div id="settingsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button id="closeSettingsBtn" class="icon-btn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="setting-label" for="styleSelect">Response Style</label>
+          <select id="styleSelect" class="setting-select">
+            <option value="balanced">Balanced (Default)</option>
+            <option value="concise">Concise & Direct</option>
+            <option value="detailed">Detailed & Comprehensive</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="voiceLangSelect">Voice Input Language</label>
+          <select id="voiceLangSelect" class="setting-select">
+            <option value="en-US">English (US)</option>
+            <option value="en-IN">English (India)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="es-ES">Spanish</option>
+            <option value="fr-FR">French</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <p class="setting-label">Default Web Search Mode</p>
+            <p class="setting-hint">Start new chats with Web Search enabled</p>
+          </div>
+          <label class="switch">
+            <input id="defaultSearchToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-info-card">
+          <p class="setting-info-title">Backend Integration Status</p>
+          <p id="settingsBackendDetail" class="setting-hint">Checking server status...</p>
+        </div>
+
+        <button id="clearHistoryBtn" class="danger-btn" type="button">
+          Clear All Conversation History
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
