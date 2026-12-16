@@ -197,10 +197,11 @@ renderChat();
     "assistant",
     `I couldn't complete that request. ${error.message}\n\nCheck that the server is running and your AI API key is configured.`
   );
-} finally {
-  sendBtn.disabled = !input.value.trim();
+  } finally {
+    sendBtn.disabled = !input.value.trim();
+  }
 }
-
+  
 
   input.addEventListener("input", () => {
     sendBtn.disabled = !input.value.trim();
