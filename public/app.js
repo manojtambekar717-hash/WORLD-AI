@@ -156,22 +156,23 @@
     renderChat();
     const typingRow = addMessageElement("assistant", "", [], true);
 
-    try {
-      let history = chat.messages.slice(-13, -1).map(m => ({ role: m.role, content: m.content }));
-      let response;
-      if (useSearch) {
-        response = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message, history, useSearch: true })
-        });
-      } else {
-        response = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message, history, useSearch: false })
-        });
-      }
+    
+try {
+  let history = chat.messages.slice(-13, -1).map(m => ({
+    role: m.role,
+    content: m.content
+  }));
+
+  let response = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message,
+      history,
+      useSearch
+    })
+  });
+
       
 const data = await response.json();
 
