@@ -145,6 +145,87 @@
     $("sidebar").classList.remove("open");
     $("drawerBackdrop").classList.remove("visible");
   }
+  
+  async function generateImage() {
+    const prompt = input.value.trim();
+
+    if (!prompt) {
+      showToast("Describe the image you want first.");
+      input.focus();
+      return;
+    }
+
+    const button = $("generateImageBtn");
+    button.disabled = true;
+    button.textContent = "Creating...";
+
+    const chat = current();
+    chat.messages.push({
+      role: "user",
+      content: "Create image: " + prompt
+    });
+
+    save();
+    renderChat();
+
+    const loadingRow = addMessageElement(
+      "assistant",
+      "WORLD AI is creating your image..."
+    );
+
+    try {
+      const response = await fetch("/api/generate-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Image generation failed.");
+      }
+
+      loadingRow.remove();
+
+      const row = document.createElement("div");
+      row.className = "message-row assistant";
+
+      const bubble = document.createElement("div");
+      bubble.className = "message-bubble";
+
+      const heading = document.createElement("div");
+      heading.className = "assistant-header";
+      heading.textContent = "✦ WORLD AI";
+
+      const image = document.createElement("img");
+      image.src = data.image;
+      image.alt = "AI generated image";
+      image.style.width = "100%";
+      image.style.borderRadius = "14px";
+      image.style.marginTop = "10px";
+
+      bubble.append(heading, image);
+      row.appendChild(bubble);
+      messagesList.appendChild(row);
+
+      $("chatContainer").scrollTop =
+        $("chatContainer").scrollHeight;
+
+      showToast("Image generated successfully!");
+
+    } catch (error) {
+      loadingRow.remove();
+      addMessageElement(
+        "assistant",
+        "Image generation failed: " + error.message
+      );
+    } finally {
+      button.disabled = false;
+      button.innerHTML = "<span>✦</span><span>Create Image</span>";
+    }
+  }
+
   async function sendMessage(prefill) {
     const message = String(prefill ?? input.value).trim();
     if (!message || sendBtn.disabled && !prefill) return;
