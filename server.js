@@ -64,6 +64,7 @@ app.post("/api/chat", async (req, res) => {
 });
 
 
+
 app.post("/api/generate-image", async (req, res) => {
   try {
     const prompt = String(req.body.prompt || "").trim();
@@ -89,17 +90,22 @@ app.post("/api/generate-image", async (req, res) => {
       });
     }
 
-    const model = "@cf/black-forest-labs/flux-1-schnell";
+    const model = "@cf/black-forest-labs/flux-2-dev";
+
+    const form = new FormData();
+    form.append("prompt", prompt);
+    form.append("steps", "25");
+    form.append("width", "1024");
+    form.append("height", "1024");
 
     const response = await fetch(
       `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`,
       {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${apiToken}`,
-          "Content-Type": "application/json"
+          "Authorization": `Bearer ${apiToken}`
         },
-        body: JSON.stringify({ prompt })
+        body: form
       }
     );
 
@@ -121,7 +127,7 @@ app.post("/api/generate-image", async (req, res) => {
     }
 
     res.json({
-      image: `data:image/jpeg;base64,${imageBase64}`
+      image: `data:image/png;base64,${imageBase64}`
     });
 
   } catch (err) {
@@ -130,11 +136,4 @@ app.post("/api/generate-image", async (req, res) => {
       error: "Something went wrong while generating the image."
     });
   }
-});
-app.get("*", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
-});
-
-app.listen(PORT, () => {
-  console.log(`WORLD AI is running at http://localhost:${PORT}`);
 });
