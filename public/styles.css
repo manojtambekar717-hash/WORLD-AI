@@ -533,7 +533,7 @@ html, body {
 }
 
 .message-content pre {
-  background: #050811;
+  background: #0d0b07;
   border: 1px solid var(--border-subtle);
   padding: 12px;
   border-radius: 10px;
