@@ -148,7 +148,7 @@ html, body {
   font-weight: 600;
   font-size: 0.94rem;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.32);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.22);
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
