@@ -67,7 +67,7 @@ app.post("/api/chat", async (req, res) => {
 
 app.post("/api/generate-image", async (req, res) => {
   try {
-    const prompt = String(req.body.prompt || "").trim();
+    const originalPrompt = String(req.body.prompt || "").trim();
 
     if (!prompt) {
       return res.status(400).json({
