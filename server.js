@@ -63,6 +63,7 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
+
 app.post("/api/generate-image", async (req, res) => {
   try {
     const prompt = String(req.body.prompt || "").trim();
@@ -73,73 +74,60 @@ app.post("/api/generate-image", async (req, res) => {
       });
     }
 
-    if (prompt.length > 1000) {
+    if (prompt.length > 2000) {
       return res.status(400).json({
-        error: "Image prompt must be under 1000 characters."
+        error: "Image prompt must be under 2000 characters."
       });
     }
 
-    if (!process.env.GEMINI_API_KEY) {
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+
+    if (!accountId || !apiToken) {
       return res.status(500).json({
-        error: "Image generation is not configured."
+        error: "Cloudflare image generation is not configured."
       });
     }
 
-    const model = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
+    const model = "@cf/black-forest-labs/flux-1-schnell";
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`,
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY
+          "Authorization": `Bearer ${apiToken}`,
+          "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{ text: prompt }]
-          }],
-          generationConfig: {
-            responseModalities: ["TEXT", "IMAGE"]
-          }
-        })
+        body: JSON.stringify({ prompt })
       }
     );
 
     const data = await response.json();
 
-    if (!response.ok) {
-      console.error("Image API error:", data);
-      return res.status(response.status).json({
-        error: "Image generation failed. Please try again."
+    if (!response.ok || !data.success) {
+      console.error("Cloudflare image API error:", data);
+      return res.status(502).json({
+        error: "Cloudflare could not generate the image. Check server logs."
       });
     }
 
-    const parts = data.candidates?.[0]?.content?.parts || [];
-    const imagePart = parts.find(part => part.inlineData?.data);
+    const imageBase64 = data.result?.image;
 
-    if (!imagePart) {
+    if (!imageBase64) {
       return res.status(500).json({
-        error: "The AI did not return an image. Try another prompt."
+        error: "No image was returned by Cloudflare."
       });
     }
 
     res.json({
-      image: `data:${imagePart.inlineData.mimeType || "image/png"};base64,${imagePart.inlineData.data}`
+      image: `data:image/jpeg;base64,${imageBase64}`
     });
 
   } catch (err) {
-    console.error("Image generation error:", err);
+    console.error("Cloudflare image generation error:", err);
     res.status(500).json({
       error: "Something went wrong while generating the image."
     });
   }
-});
-
-app.get("*", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
-});
-
-app.listen(PORT, () => {
-  console.log(`WORLD AI is running at http://localhost:${PORT}`);
 });
