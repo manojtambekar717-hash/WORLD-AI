@@ -74,7 +74,7 @@ html, body {
   left: 0;
   bottom: 0;
   width: 285px;
-  background: #080d1b;
+  background: var(--bg-surface);
   border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
