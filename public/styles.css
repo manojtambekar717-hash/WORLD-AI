@@ -916,7 +916,7 @@ html, body {
 .slider {
   position: absolute;
   inset: 0;
-  background: #334155;
+  background: #3b3425;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s ease;
