@@ -30,9 +30,10 @@
     }[c]));
   }
   function formatText(value) {
-    // Safe, intentionally simple formatting; raw HTML is never inserted.
-    return escapeHtml(value).replace(/\n/g, "<br>");
-  }
+  return escapeHtml(value)
+    .replace(/✦/g, '<span class="gold-star">✦</span>')
+    .replace(/\n/g, "<br>");
+}
   function showToast(message) {
     const toast = $("toast");
     toast.textContent = message;
