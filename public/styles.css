@@ -757,7 +757,7 @@ html, body {
 .search-toggle-btn.active {
   background: var(--gradient-soft);
   border-color: var(--purple-bright);
-  color: #e9d5ff;
+  color: #f1d77a;
   box-shadow: 0 0 14px rgba(139, 92, 246, 0.3);
 }
 
