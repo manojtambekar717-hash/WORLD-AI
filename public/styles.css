@@ -758,7 +758,7 @@ html, body {
   background: var(--gradient-soft);
   border-color: var(--purple-bright);
   color: #f1d77a;
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
 }
 
 .tool-icon-btn {
