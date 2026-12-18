@@ -294,6 +294,7 @@ renderChat();
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
   });
   sendBtn.addEventListener("click", () => sendMessage());
+  $("generateImageBtn").addEventListener("click", generateImage);
   $("newChatBtn").addEventListener("click", newChat);
   $("mobileNewChatBtn").addEventListener("click", newChat);
   $("menuBtn").addEventListener("click", () => {
