@@ -839,7 +839,7 @@ html, body {
   z-index: 80;
 }
 
-..modal-card {
+.modal-card {
   width: 100%;
   max-width: 440px;
   background: var(--bg-surface);
@@ -847,7 +847,7 @@ html, body {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
-}dd
+}
 .modal-header {
   display: flex;
   align-items: center;
