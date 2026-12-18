@@ -741,7 +741,7 @@ html, body {
   padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(212, 175, 55, 0.08);
   color: var(--text-secondary);
   font-size: 0.82rem;
   font-weight: 600;
