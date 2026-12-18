@@ -1,0 +1,11 @@
+{
+  "name": "WORLD AI",
+  "short_name": "WORLD AI",
+  "description": "Ask Anything. Discover Everything.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#060913",
+  "background_color": "#060913"
+}
