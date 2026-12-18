@@ -393,7 +393,7 @@ html, body {
   border-radius: 999px;
   background: var(--gradient-soft);
   border: 1px solid rgba(212, 175, 55, 0.4);
-color: #f1d77a;
+  color: #f1d77a;
   margin-bottom: 14px;
 }
 
