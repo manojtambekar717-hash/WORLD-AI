@@ -129,7 +129,7 @@ html, body {
   font-size: 1.08rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  background: linear-gradient(90deg, #e2e8f0, #a5b4fc, #d8b4fe);
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
