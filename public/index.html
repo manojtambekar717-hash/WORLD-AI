@@ -260,5 +260,14 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js")
+          .catch((error) => console.error("Service Worker error:", error));
+      });
+    }
+  </script>
 </body>
 </html>
