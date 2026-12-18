@@ -97,4 +97,64 @@ When web search context is supplied, ground current claims in it.` }] },
   return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "I couldn't generate a response.";
 }
 
-module.exports = { answerWithAI };
+
+async function enhanceImagePrompt(prompt) {
+  if (!process.env.GEMINI_API_KEY) {
+    return prompt;
+  }
+
+  try {
+    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          contents: [{
+            role: "user",
+            parts: [{
+              text: `Improve this image-generation prompt for professional, beautiful results.
+
+Preserve the user's original subject and intention.
+Add suitable details, realistic textures, professional composition, lighting, depth, and rich colours.
+Choose a visual style that naturally fits the subject.
+Avoid unnecessary details and contradictory instructions.
+Do not change the subject.
+
+Return ONLY the improved image prompt, without explanations.
+
+Original prompt: ${prompt}`
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.5,
+            maxOutputTokens: 300
+          }
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("Prompt enhancement error:", data);
+      return prompt;
+    }
+
+    return data.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("")
+      .trim() || prompt;
+
+  } catch (error) {
+    console.error("Prompt enhancement error:", error);
+    return prompt;
+  }
+}
+
+module.exports = { answerWithAI, enhanceImagePrompt };
+r
