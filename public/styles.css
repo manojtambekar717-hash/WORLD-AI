@@ -628,7 +628,7 @@ html, body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--purple-bright);
+  background: #d4af37;
   animation: pulseDot 1.2s infinite ease-in-out;
 }
 
