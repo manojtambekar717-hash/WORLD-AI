@@ -374,7 +374,7 @@ html, body {
   position: absolute;
   inset: -8px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.38), rgba(37, 99, 235, 0.12), transparent 70%);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.38), rgba(184, 138, 40, 0.12), transparent 70%);
   filter: blur(8px);
 }
 
