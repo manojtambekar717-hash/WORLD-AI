@@ -80,6 +80,7 @@ if (originalPrompt.length > 2000) {
     error: "Image prompt must be under 2000 characters."
   });
 }
+    const prompt = (await enhanceImagePrompt(originalPrompt)).slice(0, 2000);
     const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
     const apiToken = process.env.CLOUDFLARE_API_TOKEN;
 
