@@ -935,7 +935,7 @@ html, body {
 }
 
 .switch input:checked + .slider {
-  background: var(--purple);
+  background: #d4af37;
 }
 
 .switch input:checked + .slider::before {
