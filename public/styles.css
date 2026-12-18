@@ -240,7 +240,7 @@ html, body {
   color: var(--text-secondary);
   padding: 6px 10px;
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(212, 175, 55, 0.06);
 }
 
 .status-dot {
