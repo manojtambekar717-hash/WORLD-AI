@@ -63,6 +63,79 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
+app.post("/api/generate-image", async (req, res) => {
+  try {
+    const prompt = String(req.body.prompt || "").trim();
+
+    if (!prompt) {
+      return res.status(400).json({
+        error: "Please describe the image you want."
+      });
+    }
+
+    if (prompt.length > 1000) {
+      return res.status(400).json({
+        error: "Image prompt must be under 1000 characters."
+      });
+    }
+
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(500).json({
+        error: "Image generation is not configured."
+      });
+    }
+
+    const model = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": process.env.GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{ text: prompt }]
+          }],
+          generationConfig: {
+            responseModalities: ["TEXT", "IMAGE"]
+          }
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("Image API error:", data);
+      return res.status(response.status).json({
+        error: "Image generation failed. Please try again."
+      });
+    }
+
+    const parts = data.candidates?.[0]?.content?.parts || [];
+    const imagePart = parts.find(part => part.inlineData?.data);
+
+    if (!imagePart) {
+      return res.status(500).json({
+        error: "The AI did not return an image. Try another prompt."
+      });
+    }
+
+    res.json({
+      image: `data:${imagePart.inlineData.mimeType || "image/png"};base64,${imagePart.inlineData.data}`
+    });
+
+  } catch (err) {
+    console.error("Image generation error:", err);
+    res.status(500).json({
+      error: "Something went wrong while generating the image."
+    });
+  }
+});
+
 app.get("*", (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
