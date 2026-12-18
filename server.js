@@ -80,13 +80,6 @@ if (originalPrompt.length > 2000) {
     error: "Image prompt must be under 2000 characters."
   });
 }
-
-    if (prompt.length > 2000) {
-      return res.status(400).json({
-        error: "Image prompt must be under 2000 characters."
-      });
-    }
-
     const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
     const apiToken = process.env.CLOUDFLARE_API_TOKEN;
 
