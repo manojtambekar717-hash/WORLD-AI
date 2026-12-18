@@ -69,11 +69,17 @@ app.post("/api/generate-image", async (req, res) => {
   try {
     const originalPrompt = String(req.body.prompt || "").trim();
 
-    if (!prompt) {
-      return res.status(400).json({
-        error: "Please describe the image you want."
-      });
-    }
+    if (!originalPrompt) {
+  return res.status(400).json({
+    error: "Please describe the image you want."
+  });
+}
+
+if (originalPrompt.length > 2000) {
+  return res.status(400).json({
+    error: "Image prompt must be under 2000 characters."
+  });
+}
 
     if (prompt.length > 2000) {
       return res.status(400).json({
