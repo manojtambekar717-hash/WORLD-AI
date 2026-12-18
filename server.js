@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
-const { answerWithAI } = require("./services/aiService");
+const { answerWithAI, enhanceImagePrompt } = require("./services/aiService");
 const { searchWeb } = require("./services/searchService");
 
 const app = express();
