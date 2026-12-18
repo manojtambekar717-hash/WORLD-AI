@@ -313,7 +313,7 @@ html, body {
   height: 9px;
   border-radius: 50%;
   background: var(--gradient-brand);
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
 }
 
 .icon-btn {
