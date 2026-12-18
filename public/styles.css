@@ -544,7 +544,7 @@ html, body {
 
 .message-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  background: rgba(148, 163, 184, 0.14);
+  background: rgba(212, 175, 55, 0.10);
   padding: 2px 5px;
   border-radius: 5px;
   font-size: 0.86em;
