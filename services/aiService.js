@@ -157,4 +157,3 @@ Original prompt: ${prompt}`
 }
 
 module.exports = { answerWithAI, enhanceImagePrompt };
-r
